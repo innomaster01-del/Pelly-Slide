@@ -40,11 +40,8 @@ h2{font:800 clamp(28px,5vw,40px)/1.1 Rubik;margin:0 0 6px;text-align:center}
 kbd{font:600 13px Rubik;background:rgba(255,255,255,.17);border-radius:6px;padding:2px 7px;margin-inline-end:4px;display:inline-block;direction:ltr}
 @media(max-height:620px){.logo{font-size:44px}.sub{margin:6px 0 12px;font-size:15px}.row{margin-top:14px}.keys{margin-top:12px}.panel{padding:18px}}
 label.tg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:18px;font-size:16px;cursor:pointer}label.tg input{width:22px;height:22px;accent-color:#ff985f}
-#rot{display:none;position:fixed;inset:0;z-index:50;background:#20275a;color:#fff;place-items:center;text-align:center;font:700 22px Rubik}
-@media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
 .touchonly{display:none}.coarse .touchonly{display:block}.coarse .keyonly{display:none}
 </style>
-<div id="rot"><div><svg viewBox="0 0 64 64" width="72" height="72"><rect x="20" y="8" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M50 40a18 18 0 0 1-14 14" fill="none" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/><path d="M36 48l0 6 6 0" fill="none" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/></svg><p>מסובבים את הטלפון לרוחב</p></div></div>
 <div class="scr on" id="load"><div style="text-align:center"><p class="logo">Pelly Slide</p><p class="sub" id="loadMsg">מכינים את ההר…</p></div></div>
 
 <style>
@@ -71,7 +68,7 @@ label.tg{display:flex;gap:10px;align-items:center;justify-content:center;margin-
   <label class="tg"><input type="checkbox" id="tiltChk"> היגוי בהטיית הטלפון</label>
   <div class="row" style="margin-top:12px"><button class="btn" id="play">יוצאים לדרך</button></div>
   <div class="keys keyonly"><span><kbd>A</kbd><kbd>D</kbd>היגוי</span><span><kbd>W</kbd>חתירה</span><span><kbd>S</kbd>בלימה</span><span><kbd>Space</kbd>קפיצה</span><span><kbd>C</kbd>מצלמה</span><span><kbd>Esc</kbd>הפסקה</span></div>
-  <p class="keys touchonly" style="display:none">מחזיקים את הטלפון לרוחב ומטים אותו ימינה ושמאלה כדי לפנות. נגיעה בשלג או הנפה קלה של הטלפון למעלה היא קפיצה, מהשלב השני.</p>
+  <p class="keys touchonly" style="display:none">מטים את הטלפון ימינה ושמאלה כדי לפנות. נגיעה בשלג או הנפה קלה של הטלפון למעלה היא קפיצה, מהשלב השני.</p>
 </div></div>
 <button class="ic" id="snd" aria-label="צליל"></button>
 
@@ -123,6 +120,8 @@ label.tg{display:flex;gap:10px;align-items:center;justify-content:center;margin-
 .pb.dn{background:rgba(255,179,107,.5);transform:scale(.94)}
 #phoneT{position:absolute;top:-30px;left:50%;transform:translateX(-50%);pointer-events:auto;border-radius:999px;background:var(--glass);color:#fff;font:700 12px Rubik;padding:5px 11px;cursor:pointer;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
 #phoneW.min #phoneT{top:-34px}
+@media (max-width:440px){#phoneW{gap:8px}.pb{width:46px;height:46px}.pbtns{gap:8px}}
+.coarse.notilt #phoneW{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 100px)}
 @media (max-height:420px){.pb{width:46px;height:46px}.pbtns{gap:8px}#phoneW{gap:10px}}
 </style>
 <div id="phoneW"><button id="phoneT">הסתר טלפון</button><div class="pbtns"><button class="pb" data-p="u" aria-label="למעלה">▲</button><button class="pb" data-p="d" aria-label="למטה">▼</button></div><div class="phone"><div class="pscr"><canvas id="pc"></canvas><div class="glass"></div></div></div><div class="pbtns row"><button class="pb" data-p="l" aria-label="שמאלה">◀</button><button class="pb" data-p="r" aria-label="ימינה">▶</button></div></div>
@@ -189,13 +188,13 @@ if(coarse)document.body.classList.add('coarse');
 document.querySelectorAll('.touchonly').forEach(e=>e.style.display=coarse?'block':'none');
 
 const LEVELS=[
- {name:'שקיעה בהר',tag:'מסלול רחב ורגוע, בלי קפיצה',len:1300,W:10,rocks:12,men:4,logs:3,cloud:.85,loops:[.52],tunnels:[.3,.8],boosts:[.14,.42,.66],ramps:4,ice:3,seed:7,
+ {name:'שקיעה בהר',tag:'מסלול רחב ורגוע, בלי קפיצה',len:1300,W:12,rocks:5,men:2,logs:1,cloud:.85,loops:[.52],tunnels:[.3,.8],boosts:[.14,.42,.66],ramps:4,ice:3,seed:7,
   sky:['#24307e','#7a62b4','#ffb08a'],sunDir:[-.32,.1,-1],sunCol:'#ffc896',sunI:2.7,hemi:['#b9a6ff','#ffd2dc',1.15],fog:'#efb3b8',fogN:70,fogF:560,
   snow:'#fff4f1',track:'#ebe9ff',rock:'#5d4f92',msnow:'#ffd9e4',haze:.42,flakes:500,wind:.6,aur:0,stars:0,exp:1.0,trail:'#a596d8',rim:'#ffa98a',glint:'#ffe6c0',sw:'linear-gradient(#24307e,#7a62b4 55%,#ffb08a)'},
- {name:'זוהר צפוני',tag:'הקפיצה נפתחת, בלילה',len:1600,W:8.6,rocks:22,men:6,logs:5,cloud:.3,loops:[.38,.74],tunnels:[.22,.58],boosts:[.12,.3,.5,.86],ramps:6,ice:4,seed:21,
+ {name:'זוהר צפוני',tag:'הקפיצה נפתחת, בלילה',len:1600,W:10.5,rocks:11,men:3,logs:3,cloud:.3,loops:[.38,.74],tunnels:[.22,.58],boosts:[.12,.3,.5,.86],ramps:6,ice:4,seed:21,
   sky:['#040820','#0f2058','#2d4c8c'],sunDir:[.45,.4,-1],sunCol:'#aac4ff',sunI:1.6,hemi:['#5a76d4','#1c2652',.95],fog:'#1e3270',fogN:55,fogF:440,
   snow:'#dde7ff',track:'#c8d5ff',rock:'#141d46',msnow:'#6e86cc',haze:.5,flakes:700,wind:.3,aur:1,stars:1,exp:1.15,trail:'#5a6cb0',rim:'#7d9cff',glint:'#c4d6ff',sw:'linear-gradient(#040820,#0f2058 50%,#2d7c8c)'},
- {name:'סופת שלג',tag:'מסלול צר וסלעים רבים',len:1900,W:7.6,rocks:30,men:9,logs:7,cloud:0,loops:[.33,.66],tunnels:[.16,.5,.86],boosts:[.1,.27,.44,.6,.78],ramps:8,ice:5,seed:33,
+ {name:'סופת שלג',tag:'מסלול צר וסלעים רבים',len:1900,W:9.2,rocks:17,men:5,logs:4,cloud:0,loops:[.33,.66],tunnels:[.16,.5,.86],boosts:[.1,.27,.44,.6,.78],ramps:8,ice:5,seed:33,
   sky:['#8797b6','#b6c2d7','#e3e9f1'],sunDir:[.2,.6,-.6],sunCol:'#eef3ff',sunI:1.25,hemi:['#e0e8f6','#98a4bc',1.45],fog:'#d2dae7',fogN:18,fogF:190,
   snow:'#f4f7fc',track:'#e1e8f5',rock:'#7f8fad',msnow:'#e9eff8',haze:.72,flakes:2600,wind:7,aur:0,stars:0,exp:1.0,trail:'#98a6c4',rim:'#b9c7e6',glint:'#ffffff',sw:'linear-gradient(#8797b6,#e3e9f1)'}];
 LEVELS.forEach(L=>L.par=Math.round(L.len/19));
@@ -803,7 +802,7 @@ function resetRun(){Object.assign(P,{x:C.cx(8),z:8,v:0,head:Math.atan(-C.cxp(8))
   $('fc').textContent='0 / 30';$('tm').textContent='0:00.0'}
 function toast(t,d=1.1){$('toast').textContent=t;$('toast').classList.add('on');toastT=d}
 function show(id){for(const s of['load','menu','pause','done'])$(s).classList.toggle('on',s===id);PH.show(id==='hud');
-  $('hud').classList.toggle('on',id==='hud');$('touch').classList.toggle('on',id==='hud'&&coarse);$('touch').classList.toggle('tilt',TILT.active);$('snd').style.display=(id==='hud')?'none':'grid'}
+  $('hud').classList.toggle('on',id==='hud');$('touch').classList.toggle('on',id==='hud'&&coarse);$('touch').classList.toggle('tilt',TILT.active);document.body.classList.toggle('notilt',!TILT.active);$('snd').style.display=(id==='hud')?'none':'grid'}
 function renderLevels(){const mts='<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 40 L14 18 22 26 38 6 52 24 62 14 78 30 92 10 108 26 120 16 V40Z" fill="rgba(255,255,255,.85)"/><path d="M0 40 L18 30 34 36 56 28 80 36 100 30 120 34 V40Z" fill="rgba(255,255,255,1)"/></svg>';
   $('levels').innerHTML=LEVELS.map((L,i)=>{const b=prog.best[i],lock=i>prog.unlocked;
     return `<button class="lv${i===sel?' sel':''}" data-i="${i}" ${lock?'disabled':''} aria-pressed="${i===sel}"><div class="sw" style="background:${L.sw}">${mts}</div>${lock?'<span class="lock">נעול</span>':''}<div class="t"><b>${i+1}. ${L.name}</b><small>${L.tag}</small><span class="st">${'★'.repeat(b?b.stars:0)}<span style="opacity:.3">${'★'.repeat(3-(b?b.stars:0))}</span></span><small>${b?'שיא '+fmt(b.time)+' · '+b.fish+' דגים':lock?'סיימו את השלב הקודם':'עוד לא שוחק'}</small></div></button>`}).join('');
@@ -827,7 +826,7 @@ function finish(){P.finished=true;state='fin';doneT=1.6;const Lv=world.Lv,t=runT
   finish.stars=stars}
 function showDone(){state='done';P.poseT=0;show('done');const s=[...$('dStars').children];s.forEach((e,i)=>{if(i<finish.stars)setTimeout(()=>{e.classList.add('on');AU.tone(660+i*220,.25,'triangle',.2)},250+i*320)})}
 function jump(){if(state!=='play')return;if(!jumpOpen()){if(!coarse||!TILT.active)toast('הקפיצה נפתחת בשלב 2',.9);return}if(!P.ground||P.crash>0)return;P.vy=Math.max(P.vy,0)+8.5;P.ground=false;P.air=0;P.flap=1;AU.jump()}
-function crash(o){P.v*=.32;P.crash=.9;P.inv=1.6;shake=.6;combo=0;const d=P.x-o.x;P.head+=Math.sign(d||1)*.35;AU.crash();toast('אאוץ׳!',.8);
+function crash(o){P.v*=.6;P.crash=.9;P.inv=1.6;shake=.6;combo=0;const d=P.x-o.x;P.head+=Math.sign(d||1)*.35;AU.crash();toast('אאוץ׳!',.8);
   burst(P.x,P.y+.3,P.z,30,1.1)}
 function smash(o){o.hit=true;o.obj.visible=false;P.v*=.62;P.crash=.35;shake=.4;combo=0;AU.crash();toast('בום! איש שלג',.9);
   burst(o.x,C.h(o.x,o.z)+.8,o.z,45,1.3);for(let k=0;k<14;k++)puff(o.x,C.h(o.x,o.z)+.5+Math.random()*1.8,o.z,(Math.random()-.5)*3+Math.sin(P.head)*P.v*.25,1,(Math.random()-.5)*3-Math.cos(P.head)*P.v*.25,1,1.2,1.6)}
@@ -838,13 +837,13 @@ $('tiltChk').checked=TILT.on;$('tiltChk').onchange=e=>{TILT.on=e.target.checked;
 function askTilt(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().catch(()=>{})}catch(e){}}
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;let g=e.gamma;
   if(a===90)g=e.beta;else if(a===-90||a===270)g=-e.beta;TILT.g=g;if(TILT.zero===null)TILT.zero=g;
-  const was=TILT.active;TILT.active=TILT.on;if(was!==TILT.active)$('touch').classList.toggle('tilt',TILT.active)});
+  const was=TILT.active;TILT.active=TILT.on;if(was!==TILT.active){$('touch').classList.toggle('tilt',TILT.active);document.body.classList.toggle('notilt',!TILT.active)}});
 let gL=null,lastFlick=0;
 addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null||!TILT.active)return;if(!gL){gL={x:a.x,y:a.y,z:a.z};return}
   gL.x+=(a.x-gL.x)*.06;gL.y+=(a.y-gL.y)*.06;gL.z+=(a.z-gL.z)*.06;const gm=Math.hypot(gL.x,gL.y,gL.z)||9.8,v=(a.x*gL.x+a.y*gL.y+a.z*gL.z)/gm-gm,n=performance.now();
   if(v>7&&n-lastFlick>700&&state==='play'&&jumpOpen()){lastFlick=n;jump()}});
 function calibrate(){if(TILT.g!=null)TILT.zero=TILT.g}
-function tiltSteer(){if(!TILT.active||TILT.g==null)return null;let v=(TILT.g-TILT.zero)/18;const dz=.1;v=Math.sign(v)*Math.max(0,Math.abs(v)-dz)/(1-dz);return clamp(v,-1,1)}
+function tiltSteer(){if(!TILT.active||TILT.g==null)return null;let v=(TILT.g-TILT.zero)/15;const dz=.1;v=Math.sign(v)*Math.max(0,Math.abs(v)-dz)/(1-dz);return clamp(v,-1,1)}
 function steerIn(){const k=(inp.right?1:0)-(inp.left?1:0);if(k)return k;const t=tiltSteer();return t===null?0:t}
 /* the jump is for experienced players: locked on the first course */
 const jumpOpen=()=>!!world&&world.i>=1;
@@ -1042,15 +1041,15 @@ function step(dt){
     const tA=Math.atan(-C.cxp(P.z)),onIce=world.ice.some(q=>P.z<q.z0&&P.z>q.z1)&&Math.abs(P.x-C.cx(P.z))<C.W;
     let st=state==='fin'?0:steerIn();
     P.steer=lerp(P.steer,st,1-Math.exp(-dt*(onIce?3:9)));
-    const tr=(P.ground?1.55:.6)*(P.crash>0?.3:1)*(onIce?.55:1);P.head+=P.steer*tr*dt;
-    P.head+=(tA-P.head)*.35*dt;P.head=clamp(P.head,tA-1.05,tA+1.05);
+    const tr=(P.ground?2.1:.8)*(P.crash>0?.3:1)*(onIce?.55:1);P.head+=P.steer*tr*dt;
+    P.head+=(tA-P.head)*(Math.abs(P.steer)<.15?1.4:.6)*dt;P.head=clamp(P.head,tA-1.05,tA+1.05);
     const d=P.x-C.cx(P.z),e=Math.abs(d)-C.W;if(e>0)P.head+=-Math.sign(d)*Math.min(e,4)*.7*dt;
     const dx=Math.sin(P.head),dz=-Math.cos(P.head);
     if(P.ground){const s=.6,h1=C.h(P.x,P.z),h2=C.h(P.x+dx*s,P.z+dz*s),gr=(h2-h1)/s;let a=-27*gr/Math.sqrt(1+gr*gr);
       a-=(onIce?.05:.85)+.0042*P.v*P.v;if(inp.up&&state==='play'&&P.v<32&&P.crash<=0){a+=7;P.flap=Math.max(P.flap,.6)}
       if(inp.down||state==='fin')a-=state==='fin'?22:15;if(e>0)a-=Math.min(e,6)*2.6;P.v=Math.max(0,P.v+a*dt)}
     else P.v-=.0018*P.v*P.v*dt;
-    P.v=Math.min(P.v,P.boostT>0?56:50);P.boostT=Math.max(0,(P.boostT||0)-dt);P.crash=Math.max(0,P.crash-dt);P.inv=Math.max(0,P.inv-dt);
+    P.v=Math.min(P.v,(P.boostT>0?56:50)*(world.i===0?.78:world.i===1?.9:1));P.boostT=Math.max(0,(P.boostT||0)-dt);P.crash=Math.max(0,P.crash-dt);P.inv=Math.max(0,P.inv-dt);
     P.x+=dx*P.v*dt;P.z+=dz*P.v*dt;
     const d2=P.x-C.cx(P.z),inT=C.tunnels.some(t=>P.z<t.zA&&P.z>t.zB),lim=inT?C.W+.6:C.W+9;if(Math.abs(d2)>lim){P.x=C.cx(P.z)+Math.sign(d2)*lim;if(inT)P.v*=1-dt*2}
     if(state==='play'&&P.ground)for(const b of C.boosts)if(Math.abs(P.z-b.z)<2.7&&Math.abs(P.x-b.x)<2.6&&P.boostT<=0){P.v=Math.min(P.v+14,56);P.boostT=.8;P.flap=1;toast('טורבו!',.7);AU.tone(300,.4,'sawtooth',.12,0,900);AU.chime(4);
@@ -1070,7 +1069,7 @@ function step(dt){
     if(P.inv<=0)for(const o of world.obst){
       if(o.type==='s'){if(P.z>o.zmax+1.5||P.z<o.zmin-1.5)continue;const ax=o.x2-o.x1,az=o.z2-o.z1,t=clamp(((P.x-o.x1)*ax+(P.z-o.z1)*az)/(ax*ax+az*az),0,1),qx=o.x1+ax*t-P.x,qz=o.z1+az*t-P.z;
         if(qx*qx+qz*qz<(o.r+.5)**2&&P.y<o.top){crash({x:o.x1+ax*t});toast(jumpOpen()?'בול עץ! קופצים מעליו':'בול עץ! עוקפים אותו',1);break}continue}
-      const oz=o.z-P.z;if(oz>3||oz<-3)continue;const ox=o.x-P.x;if(ox*ox+oz*oz<(o.r+.55)**2&&P.y<o.top){if(o.type==='m'){if(!o.hit)smash(o);continue}crash(o);break}}
+      const oz=o.z-P.z;if(oz>3||oz<-3)continue;const ox=o.x-P.x;if(ox*ox+oz*oz<(o.r+.3)**2&&P.y<o.top){if(o.type==='m'){if(!o.hit)smash(o);continue}crash(o);break}}
     // fish
     collectFish();
     if(state==='play'&&P.z<C.finish)finish();
@@ -1126,7 +1125,7 @@ function updateCam(dt){
   if(camFix){cam.position.set(P.x+camFix[0],P.y+camFix[1],P.z+camFix[2]);cam.lookAt(P.x,P.y+.6,P.z);return}
   if(state==='menu'||state==='load'){cam.up.set(0,1,0);UP.set(0,1,0);const a=Math.PI+.35+Math.sin(clock*.12)*.3+orbitA;const R2=orbitR;cam.position.set(P.x+Math.sin(a)*R2,P.y+1.05+Math.sin(clock*.3)*.2,P.z+Math.cos(a)*R2);cam.lookAt(P.x,P.y+.7,P.z);cam.fov=55;if(innerWidth>=980&&state==='menu')cam.setViewOffset(innerWidth,innerHeight,innerWidth*.26,0,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix();camLook.set(P.x,P.y+.9,P.z);return}
   {const oy=PH.open&&$('phoneW').classList.contains('on')?Math.round(innerHeight*.17):0;if(oy){if(!cam.view||!cam.view.enabled||cam.view.offsetY!==oy||cam.view.fullWidth!==innerWidth)cam.setViewOffset(innerWidth,innerHeight,0,oy,innerWidth,innerHeight)}else if(cam.view&&cam.view.enabled)cam.clearViewOffset()}
-  P.camH=lerp(P.camH,P.head,1-Math.exp(-dt*3));let [cd,ch,cl]=camModes[camMode],off=0;
+  P.camH=lerp(P.camH,P.head,1-Math.exp(-dt*3));let [cd,ch,cl]=camModes[camMode],off=0;if(cam.aspect<1){cd*=1.25;ch*=1.5}
   if(state==='ready')orbYaw+=((inp.left?1:0)-(inp.right?1:0))*1.8*dt;readyCam=state==='ready'?1:Math.max(0,readyCam-dt*.8);if(readyCam>0){const k=smooth(0,1,readyCam);off=orbYaw*k;cd=lerp(cd,orbDist*Math.cos(orbPitch),k);ch=lerp(ch,.95+orbDist*Math.sin(orbPitch),k);cl=lerp(cl,.95,k)}
   if(state==='fin'||state==='done'||(state==='pause'&&P.finished)){finCam=Math.min(1,finCam+dt*1.1);const k=smooth(0,1,finCam);off=Math.PI*.82*k;cd=lerp(cd,4.8,k);ch=lerp(ch,1.0,k);cl=lerp(cl,-.55,k)}
   const yaw=P.camH+off,bx=-Math.sin(yaw),bz=Math.cos(yaw),ah=6*(1-off/Math.PI)**2*(1-smooth(0,1,readyCam));
@@ -1138,7 +1137,7 @@ function updateCam(dt){
   cam.position.lerp(V,1-Math.exp(-dt*(state==='ready'?14:tubeCam>0?14:loopCam>0?6:off>0?7:10)));
   LK.set(P.x-Math.sin(-P.camH)*0-(-Math.sin(P.camH))*ah,P.y+cl,P.z-Math.cos(P.camH)*ah);if(loopCam>0)LK.lerp(SV.set(P.x,P.y+.5,P.z),smooth(0,1,loopCam));if(tubeCam>0&&P.tubeN){const n=P.tubeN,d=P.tubeD;LK.lerp(SV.set(P.x+d.x*5+n.x*.9,P.y+d.y*5+n.y*.9,P.z+d.z*5+n.z*.9),smooth(0,1,tubeCam))}camLook.lerp(LK,1-Math.exp(-dt*8));cam.lookAt(camLook);
   if(shake>0){shake=Math.max(0,shake-dt);cam.position.x+=(Math.random()-.5)*shake*.6;cam.position.y+=(Math.random()-.5)*shake*.6}
-  const f=60+Math.min(P.v,45)*.38;if(Math.abs(cam.fov-f)>.05){cam.fov=lerp(cam.fov,f,1-Math.exp(-dt*4));cam.updateProjectionMatrix()}
+  const f=(cam.aspect<1?74:60)+Math.min(P.v,45)*.38;if(Math.abs(cam.fov-f)>.05){cam.fov=lerp(cam.fov,f,1-Math.exp(-dt*4));cam.updateProjectionMatrix()}
 }
 function updateWorldFollow(dt){
   const showFace=state==='menu'||state==='ready'||state==='done'||state==='fin'||state==='load';faceL.intensity=lerp(faceL.intensity,showFace?1.3:0,1-Math.exp(-dt*4));
