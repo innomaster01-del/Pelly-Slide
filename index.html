@@ -92,7 +92,7 @@ label.tg{display:flex;gap:10px;align-items:center;justify-content:center;margin-
 #cd.on{display:flex}
 #cd span{animation:cd .9s ease-out both}
 @keyframes cd{from{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}to{opacity:.0;transform:scale(.8)}}
-@media(max-width:520px){#timeP{left:68px}#tm{font-size:20px}#fishP{font-size:22px}#pauseB{top:auto;bottom:max(108px,calc(env(safe-area-inset-bottom) + 100px))}}
+@media(max-width:520px){#timeP{left:68px}#tm{font-size:20px}#fishP{font-size:22px}#pauseB{top:max(66px,calc(env(safe-area-inset-top) + 60px));left:auto;right:14px;transform:none}}
 </style>
 <div id="hud">
   <div class="pill" id="fishP"><svg viewBox="0 0 36 22" aria-hidden="true"><path d="M2 11c5-8 17-10 24-3l8-6v18l-8-6c-7 7-19 5-24-3z" fill="#ffc23d" stroke="#b86a00" stroke-width="1.5"/><circle cx="9" cy="9" r="1.8" fill="#3a1630"/></svg><span id="fc">0 / 30</span></div>
@@ -115,12 +115,13 @@ label.tg{display:flex;gap:10px;align-items:center;justify-content:center;margin-
 .pscr{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#0a0d1c}
 #pc{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
 .glass{position:absolute;inset:0;border-radius:14px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 28%,transparent 40%)}
+.phone{flex:none}
 .pbtns{display:flex;flex-direction:column;gap:10px}.pbtns.row{flex-direction:row}
 .pb{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.42);background:rgba(255,255,255,.16);color:#fff;font:700 17px Rubik,sans-serif;display:grid;place-items:center;padding:0;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
 .pb.dn{background:rgba(255,179,107,.5);transform:scale(.94)}
 #phoneT{position:absolute;top:-30px;left:50%;transform:translateX(-50%);pointer-events:auto;border-radius:999px;background:var(--glass);color:#fff;font:700 12px Rubik;padding:5px 11px;cursor:pointer;border:1px solid rgba(255,255,255,.2);white-space:nowrap}
 #phoneW.min #phoneT{top:-34px}
-@media (max-width:440px){#phoneW{gap:8px}.pb{width:46px;height:46px}.pbtns{gap:8px}}
+@media (orientation:portrait){#phoneW{width:calc(100vw - 14px);gap:8px;justify-content:space-between}.pbtns.row{flex-direction:column}.phone{flex:1 1 auto;width:auto}.pb{width:50px;height:50px}.pbtns{gap:12px}}
 .coarse.notilt #phoneW{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 100px)}
 @media (max-height:420px){.pb{width:46px;height:46px}.pbtns{gap:8px}#phoneW{gap:10px}}
 </style>
@@ -843,7 +844,7 @@ addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a
   gL.x+=(a.x-gL.x)*.06;gL.y+=(a.y-gL.y)*.06;gL.z+=(a.z-gL.z)*.06;const gm=Math.hypot(gL.x,gL.y,gL.z)||9.8,v=(a.x*gL.x+a.y*gL.y+a.z*gL.z)/gm-gm,n=performance.now();
   if(v>7&&n-lastFlick>700&&state==='play'&&jumpOpen()){lastFlick=n;jump()}});
 function calibrate(){if(TILT.g!=null)TILT.zero=TILT.g}
-function tiltSteer(){if(!TILT.active||TILT.g==null)return null;let v=(TILT.g-TILT.zero)/15;const dz=.1;v=Math.sign(v)*Math.max(0,Math.abs(v)-dz)/(1-dz);return clamp(v,-1,1)}
+function tiltSteer(){if(!TILT.active||TILT.g==null)return null;const raw=(TILT.g-TILT.zero)/32;TILT.f=TILT.f==null?raw:TILT.f+(raw-TILT.f)*.18;let v=TILT.f;const dz=.15;v=Math.sign(v)*Math.max(0,Math.abs(v)-dz)/(1-dz);v=clamp(v,-1,1);return Math.sign(v)*v*v*.85+v*.15}
 function steerIn(){const k=(inp.right?1:0)-(inp.left?1:0);if(k)return k;const t=tiltSteer();return t===null?0:t}
 /* the jump is for experienced players: locked on the first course */
 const jumpOpen=()=>!!world&&world.i>=1;
@@ -1040,7 +1041,7 @@ function step(dt){
     if(P.tube){tubeStep(dt);collectFish();$('tm').textContent=fmt(runT);$('sp').textContent=Math.round(P.v*3.6*.55)+' קמ״ש';AU.loop(P.v,true,.05)}else if(P.loop){loopStep(dt);collectFish();if(state==='play'&&P.z<C.finish)finish();$('tm').textContent=fmt(runT);$('sp').textContent=Math.round(P.v*3.6*.55)+' קמ״ש';AU.loop(P.v,true,.05)}else{
     const tA=Math.atan(-C.cxp(P.z)),onIce=world.ice.some(q=>P.z<q.z0&&P.z>q.z1)&&Math.abs(P.x-C.cx(P.z))<C.W;
     let st=state==='fin'?0:steerIn();
-    P.steer=lerp(P.steer,st,1-Math.exp(-dt*(onIce?3:9)));
+    P.steer=lerp(P.steer,st,1-Math.exp(-dt*(onIce?3:TILT.active?4.5:9)));
     const tr=(P.ground?2.1:.8)*(P.crash>0?.3:1)*(onIce?.55:1);P.head+=P.steer*tr*dt;
     P.head+=(tA-P.head)*(Math.abs(P.steer)<.15?1.4:.6)*dt;P.head=clamp(P.head,tA-1.05,tA+1.05);
     const d=P.x-C.cx(P.z),e=Math.abs(d)-C.W;if(e>0)P.head+=-Math.sign(d)*Math.min(e,4)*.7*dt;
